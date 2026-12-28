@@ -1,0 +1,16 @@
+// Site estático divvup.app.br (issue #30) como Worker só de arquivos estáticos.
+// No painel da Cloudflare: Criar aplicativo › Continuar com GitHub, diretório raiz `site`,
+// comando de implantação `npx wrangler deploy`, nome do projeto igual a `name` abaixo.
+{
+  "$schema": "../backend/node_modules/wrangler/config-schema.json",
+  "name": "divvup-site",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "divvup.app.br", "custom_domain": true },
+    { "pattern": "www.divvup.app.br", "custom_domain": true }
+  ]
+}
