@@ -21,4 +21,5 @@ keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2
 ```
 
 Crashlytics e Analytics coletam só no flavor `prod`; no `dev` ficam desligados (projeto
-fictício, ADR 0002). O mapeamento do R8 vai para o Crashlytics no build de release da CI.
+fictício, ADR 0002). O plugin do Crashlytics não envia o mapeamento do R8 (exigiria o plugin google-services); o AAB
+leva o mapeamento nos metadados e a Play Console desofusca os erros em Android vitals.

@@ -102,9 +102,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (keystore != null) signingConfig = signingConfigs.getByName("release")
-            // Sem google-services.json (build local) não há para onde enviar o mapeamento.
+            // O envio do mapeamento pelo plugin exige o plugin google-services, que o projeto não usa
+            // (ADR 0002). O AAB leva o mapeamento do R8 nos metadados e a Play o usa nos relatórios.
             configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
-                mappingFileUploadEnabled = googleServices.isNotEmpty()
+                mappingFileUploadEnabled = false
             }
         }
     }
